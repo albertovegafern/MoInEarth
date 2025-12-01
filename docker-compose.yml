@@ -1,0 +1,26 @@
+services:
+  react-app:
+    build:
+      context: ./react-app
+      dockerfile: Dockerfile
+    container_name: moinearth-react
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - moinearth-network
+
+  vue-app:
+    build:
+      context: ./vue-app
+      dockerfile: Dockerfile
+    container_name: moinearth-vue
+    ports:
+      - "3001:80"
+    restart: unless-stopped
+    networks:
+      - moinearth-network
+
+networks:
+  moinearth-network:
+    driver: bridge

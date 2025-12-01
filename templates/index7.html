@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo In Earth - Stained Glass Artisan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            background-color: #f8f6f3;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #2c5f6f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        /* Header */
+        header {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-logo h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #2c5f6f;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #2c5f6f;
+        }
+
+        /* Hero Section with SVG Beetle */
+        .hero {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, #f8f6f3 0%, #e8e4df 100%);
+        }
+
+        .hero-beetle-logo {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 30px;
+            opacity: 0.85;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #2c5f6f;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c5f6f;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #2c5f6f;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c5f6f;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: #b8956a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-beetle-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement-bar">
+        Free shipping on orders over €100
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="header-icons"></div>
+            <div class="header-logo">
+                <h1>MO IN EARTH</h1>
+            </div>
+            <div class="header-icons"></div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <svg class="hero-beetle-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Rear Leg -->
+            <line x1="60" y1="110" x2="40" y2="130" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="40" y1="130" x2="35" y2="145" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Left Middle Leg -->
+            <line x1="65" y1="95" x2="45" y2="105" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="45" y1="105" x2="35" y2="115" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Left Front Leg -->
+            <line x1="75" y1="75" x2="55" y2="70" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="55" y1="70" x2="40" y2="65" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Right Rear Leg -->
+            <line x1="140" y1="110" x2="160" y2="130" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="160" y1="130" x2="165" y2="145" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Right Middle Leg -->
+            <line x1="135" y1="95" x2="155" y2="105" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="155" y1="105" x2="165" y2="115" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Right Front Leg -->
+            <line x1="125" y1="75" x2="145" y2="70" stroke="#2c5f6f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="145" y1="70" x2="160" y2="65" stroke="#2c5f6f" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Main Body (Abdomen and Thorax) -->
+            <ellipse cx="100" cy="105" rx="42" ry="55" fill="#b8956a"/>
+
+            <!-- Body Segments -->
+            <path d="M 58 90 Q 100 88 142 90" stroke="#2c5f6f" stroke-width="2" fill="none" opacity="0.6"/>
+            <path d="M 60 105 Q 100 103 140 105" stroke="#2c5f6f" stroke-width="2" fill="none" opacity="0.6"/>
+            <path d="M 62 120 Q 100 118 138 120" stroke="#2c5f6f" stroke-width="2" fill="none" opacity="0.6"/>
+            <path d="M 65 135 Q 100 133 135 135" stroke="#2c5f6f" stroke-width="2" fill="none" opacity="0.6"/>
+
+            <!-- Left Wing Cover (Elytron) -->
+            <ellipse cx="88" cy="95" rx="20" ry="45" fill="#2c5f6f" opacity="0.7"/>
+            <ellipse cx="88" cy="95" rx="18" ry="43" fill="none" stroke="#b8956a" stroke-width="1.5"/>
+            <!-- Wing pattern -->
+            <circle cx="88" cy="80" r="3" fill="#b8956a" opacity="0.5"/>
+            <circle cx="88" cy="95" r="3" fill="#b8956a" opacity="0.5"/>
+            <circle cx="88" cy="110" r="3" fill="#b8956a" opacity="0.5"/>
+
+            <!-- Right Wing Cover (Elytron) -->
+            <ellipse cx="112" cy="95" rx="20" ry="45" fill="#2c5f6f" opacity="0.7"/>
+            <ellipse cx="112" cy="95" rx="18" ry="43" fill="none" stroke="#b8956a" stroke-width="1.5"/>
+            <!-- Wing pattern -->
+            <circle cx="112" cy="80" r="3" fill="#b8956a" opacity="0.5"/>
+            <circle cx="112" cy="95" r="3" fill="#b8956a" opacity="0.5"/>
+            <circle cx="112" cy="110" r="3" fill="#b8956a" opacity="0.5"/>
+
+            <!-- Head -->
+            <ellipse cx="100" cy="55" rx="25" ry="20" fill="#b8956a"/>
+
+            <!-- Head Detail -->
+            <ellipse cx="100" cy="55" rx="20" ry="16" fill="#2c5f6f" opacity="0.3"/>
+
+            <!-- Left Antenna -->
+            <path d="M 92 45 Q 85 35 80 25" stroke="#2c5f6f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="80" cy="25" r="3" fill="#2c5f6f"/>
+            <circle cx="84" cy="32" r="2" fill="#2c5f6f" opacity="0.6"/>
+
+            <!-- Right Antenna -->
+            <path d="M 108 45 Q 115 35 120 25" stroke="#2c5f6f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="120" cy="25" r="3" fill="#2c5f6f"/>
+            <circle cx="116" cy="32" r="2" fill="#2c5f6f" opacity="0.6"/>
+
+            <!-- Eyes -->
+            <circle cx="90" cy="55" r="4" fill="#333"/>
+            <circle cx="110" cy="55" r="4" fill="#333"/>
+            <circle cx="91" cy="54" r="1.5" fill="white" opacity="0.7"/>
+            <circle cx="111" cy="54" r="1.5" fill="white" opacity="0.7"/>
+
+            <!-- Mandibles -->
+            <path d="M 95 63 L 90 68" stroke="#2c5f6f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 105 63 L 110 68" stroke="#2c5f6f" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Pronotum (neck shield) -->
+            <ellipse cx="100" cy="72" rx="28" ry="12" fill="#b8956a"/>
+            <ellipse cx="100" cy="72" rx="26" ry="10" fill="#2c5f6f" opacity="0.2"/>
+        </svg>
+
+        <div class="hero-content">
+            <h2>Handcrafted Stained Glass</h2>
+            <p>Artisan pieces inspired by nature</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Stained Glass Panel</h3>
+                    <p class="product-price">€120.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Glass Suncatcher</h3>
+                    <p class="product-price">€45.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Custom Window</h3>
+                    <p class="product-price">€350.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Beetle Suncatcher</h3>
+                    <p class="product-price">€55.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Nature Panel</h3>
+                    <p class="product-price">€165.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Garden Scene</h3>
+                    <p class="product-price">€280.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#all">All Products</a></li>
+                    <li><a href="#panels">Panels</a></li>
+                    <li><a href="#suncatchers">Suncatchers</a></li>
+                    <li><a href="#custom">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#shipping">Shipping</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

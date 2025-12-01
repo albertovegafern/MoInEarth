@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo In Earth - Stained Glass Artisan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            background-color: #f8f6f3;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            cursor: none; /* Hide default cursor */
+        }
+
+        /* Custom Bee Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* Cursor Trail Elements */
+        .cursor-trail {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease-out, transform 0.15s ease-out;
+            filter: drop-shadow(0 2px 8px rgba(44,95,111,0.4));
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #2c5f6f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        /* Header */
+        header {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-logo h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #2c5f6f;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #2c5f6f;
+        }
+
+        /* Hero Section with SVG Bee */
+        .hero {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, #f8f6f3 0%, #e8e4df 100%);
+        }
+
+        .hero-bee-logo {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 30px;
+            opacity: 0.85;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #2c5f6f;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c5f6f;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #2c5f6f;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c5f6f;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: #b8956a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-bee-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Bee Cursor -->
+    <div class="custom-cursor" id="cursor">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="100" rx="35" ry="50" fill="#b8956a"/>
+            <rect x="70" y="85" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+            <rect x="70" y="100" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+            <rect x="70" y="115" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+            <ellipse cx="75" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8" transform="rotate(-20 75 75)"/>
+            <ellipse cx="75" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a" stroke-width="2" transform="rotate(-20 75 75)"/>
+            <ellipse cx="125" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8" transform="rotate(20 125 75)"/>
+            <ellipse cx="125" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a" stroke-width="2" transform="rotate(20 125 75)"/>
+            <circle cx="100" cy="65" r="20" fill="#b8956a"/>
+            <line x1="95" y1="50" x2="90" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+            <line x1="105" y1="50" x2="110" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+            <circle cx="90" cy="35" r="3" fill="#2c5f6f"/>
+            <circle cx="110" cy="35" r="3" fill="#2c5f6f"/>
+            <circle cx="92" cy="65" r="3" fill="#333"/>
+            <circle cx="108" cy="65" r="3" fill="#333"/>
+            <polygon points="100,145 95,155 100,160 105,155" fill="#333"/>
+        </svg>
+    </div>
+
+    <!-- Cursor Trail Elements -->
+    <div class="cursor-trail" id="trail1"></div>
+    <div class="cursor-trail" id="trail2"></div>
+    <div class="cursor-trail" id="trail3"></div>
+
+    <div class="announcement-bar">
+        Free shipping on orders over €100
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="header-icons"></div>
+            <div class="header-logo">
+                <h1>MO IN EARTH</h1>
+            </div>
+            <div class="header-icons"></div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <svg class="hero-bee-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bee Body -->
+            <ellipse cx="100" cy="100" rx="35" ry="50" fill="#b8956a"/>
+
+            <!-- Bee Stripes -->
+            <rect x="70" y="85" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+            <rect x="70" y="100" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+            <rect x="70" y="115" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+
+            <!-- Left Wing -->
+            <ellipse cx="75" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8"
+                     transform="rotate(-20 75 75)"/>
+            <ellipse cx="75" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a"
+                     stroke-width="2" transform="rotate(-20 75 75)"/>
+
+            <!-- Right Wing -->
+            <ellipse cx="125" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8"
+                     transform="rotate(20 125 75)"/>
+            <ellipse cx="125" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a"
+                     stroke-width="2" transform="rotate(20 125 75)"/>
+
+            <!-- Head -->
+            <circle cx="100" cy="65" r="20" fill="#b8956a"/>
+
+            <!-- Antennae -->
+            <line x1="95" y1="50" x2="90" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+            <line x1="105" y1="50" x2="110" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+            <circle cx="90" cy="35" r="3" fill="#2c5f6f"/>
+            <circle cx="110" cy="35" r="3" fill="#2c5f6f"/>
+
+            <!-- Eyes -->
+            <circle cx="92" cy="65" r="3" fill="#333"/>
+            <circle cx="108" cy="65" r="3" fill="#333"/>
+
+            <!-- Stinger -->
+            <polygon points="100,145 95,155 100,160 105,155" fill="#333"/>
+        </svg>
+
+        <div class="hero-content">
+            <h2>Handcrafted Stained Glass</h2>
+            <p>Artisan pieces inspired by nature</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Stained Glass Panel</h3>
+                    <p class="product-price">€120.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Glass Suncatcher</h3>
+                    <p class="product-price">€45.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Custom Window</h3>
+                    <p class="product-price">€350.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Bee Suncatcher</h3>
+                    <p class="product-price">€55.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Nature Panel</h3>
+                    <p class="product-price">€165.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Product Image</div>
+                <div class="product-info">
+                    <h3 class="product-title">Garden Scene</h3>
+                    <p class="product-price">€280.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#all">All Products</a></li>
+                    <li><a href="#panels">Panels</a></li>
+                    <li><a href="#suncatchers">Suncatchers</a></li>
+                    <li><a href="#custom">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#shipping">Shipping</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor with trailing shadow effect
+        const cursor = document.getElementById('cursor');
+        const trails = [
+            document.getElementById('trail1'),
+            document.getElementById('trail2'),
+            document.getElementById('trail3')
+        ];
+
+        // Store cursor positions for trail effect
+        let cursorPositions = [];
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Bee SVG for trail elements
+        const beeSVG = `
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="35" ry="50" fill="#b8956a"/>
+                <rect x="70" y="85" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+                <rect x="70" y="100" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+                <rect x="70" y="115" width="60" height="8" fill="#2c5f6f" opacity="0.7"/>
+                <ellipse cx="75" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8" transform="rotate(-20 75 75)"/>
+                <ellipse cx="75" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a" stroke-width="2" transform="rotate(-20 75 75)"/>
+                <ellipse cx="125" cy="75" rx="30" ry="40" fill="#f8f6f3" opacity="0.8" transform="rotate(20 125 75)"/>
+                <ellipse cx="125" cy="75" rx="25" ry="35" fill="none" stroke="#b8956a" stroke-width="2" transform="rotate(20 125 75)"/>
+                <circle cx="100" cy="65" r="20" fill="#b8956a"/>
+                <line x1="95" y1="50" x2="90" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+                <line x1="105" y1="50" x2="110" y2="35" stroke="#2c5f6f" stroke-width="2"/>
+                <circle cx="90" cy="35" r="3" fill="#2c5f6f"/>
+                <circle cx="110" cy="35" r="3" fill="#2c5f6f"/>
+                <circle cx="92" cy="65" r="3" fill="#333"/>
+                <circle cx="108" cy="65" r="3" fill="#333"/>
+                <polygon points="100,145 95,155 100,160 105,155" fill="#333"/>
+            </svg>
+        `;
+
+        // Add bee SVG to trail elements
+        trails.forEach((trail, index) => {
+            trail.innerHTML = beeSVG;
+            trail.style.opacity = (3 - index) * 0.2; // Decreasing opacity for each trail
+        });
+
+        // Track mouse movement
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Update main cursor position immediately
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+
+            // Store position for trail
+            cursorPositions.unshift({ x: mouseX, y: mouseY });
+            if (cursorPositions.length > 10) {
+                cursorPositions.pop();
+            }
+        });
+
+        // Animate trail elements with delay
+        function animateTrail() {
+            trails.forEach((trail, index) => {
+                const delay = (index + 1) * 2;
+                if (cursorPositions[delay]) {
+                    trail.style.left = cursorPositions[delay].x + 'px';
+                    trail.style.top = cursorPositions[delay].y + 'px';
+                    trail.style.opacity = (3 - index) * 0.25;
+                }
+            });
+            requestAnimationFrame(animateTrail);
+        }
+
+        // Start trail animation
+        animateTrail();
+
+        // Hide cursor when leaving the page
+        document.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '0';
+            trails.forEach(trail => trail.style.opacity = '0');
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursor.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

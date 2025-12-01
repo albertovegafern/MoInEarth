@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo In Earth - Stained Glass Artisan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #2c5f6f;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            letter-spacing: 1px;
+        }
+
+        /* Header - Side by Side Layout */
+        header {
+            margin-top: 40px;
+            padding: 30px 20px;
+            background-color: #f8f6f3;
+        }
+
+        .header-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .header-logo {
+            text-align: center;
+        }
+
+        .header-logo h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #2c5f6f;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 25px;
+            justify-content: flex-start;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        /* Hero - Split Layout */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1400px;
+            margin: 40px auto;
+            min-height: 600px;
+        }
+
+        .hero-image {
+            background-image: url('logo.jpeg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 95, 111, 0.1);
+        }
+
+        .hero-content {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #f8f6f3;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #2c5f6f;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 35px;
+            background-color: #2c5f6f;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background-color: #1f4653;
+        }
+
+        /* Products Section - Masonry Style */
+        .products-section {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c5f6f;
+            letter-spacing: 2px;
+        }
+
+        .view-all {
+            text-decoration: none;
+            color: #2c5f6f;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #f8f6f3;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card.large {
+            grid-row: span 2;
+        }
+
+        .product-card:hover {
+            transform: scale(1.02);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background-color: #e0ddd8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .product-card.large .product-image {
+            height: 590px;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #2c5f6f;
+            font-weight: 400;
+        }
+
+        /* Info Band */
+        .info-band {
+            background-color: #2c5f6f;
+            color: white;
+            padding: 60px 20px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .info-band-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-band h3 {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .info-band p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #f8f6f3;
+            padding: 60px 20px 30px;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #999;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2.2;
+        }
+
+        .footer-section a:hover {
+            color: #b8956a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 400px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .header-nav,
+            .header-actions {
+                justify-content: center;
+            }
+
+            .hero-content {
+                padding: 40px 30px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card.large {
+                grid-row: span 1;
+            }
+
+            .product-card.large .product-image {
+                height: 280px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement-bar">
+        Handcrafted Stained Glass • Custom Orders Welcome
+    </div>
+
+    <header>
+        <div class="header-container">
+            <nav class="header-nav">
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+            </nav>
+            <div class="header-logo">
+                <h1>MO IN EARTH</h1>
+            </div>
+            <div class="header-actions">
+                <a href="#search">Search</a>
+                <a href="#cart">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+            <h2>Timeless Beauty in Glass</h2>
+            <p>Each piece is thoughtfully designed and meticulously crafted by hand, bringing light and color into your space.</p>
+            <p>From traditional panels to contemporary art pieces, we create stained glass that tells your story.</p>
+            <a href="#shop" class="hero-button">View Collection</a>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Recent Works</h2>
+            <a href="#all" class="view-all">View All →</a>
+        </div>
+        <div class="products-grid">
+            <div class="product-card large">
+                <div class="product-image">Featured Artwork</div>
+                <div class="product-info">
+                    <div class="product-category">Featured</div>
+                    <h3 class="product-title">Garden Paradise Panel</h3>
+                    <p class="product-price">€420.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Suncatcher</div>
+                <div class="product-info">
+                    <div class="product-category">Suncatcher</div>
+                    <h3 class="product-title">Bee & Flower</h3>
+                    <p class="product-price">€65.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Panel</div>
+                <div class="product-info">
+                    <div class="product-category">Panel</div>
+                    <h3 class="product-title">Geometric Study</h3>
+                    <p class="product-price">€185.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Window</div>
+                <div class="product-info">
+                    <div class="product-category">Custom</div>
+                    <h3 class="product-title">Art Deco Window</h3>
+                    <p class="product-price">€550.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">Ornament</div>
+                <div class="product-info">
+                    <div class="product-category">Ornament</div>
+                    <h3 class="product-title">Nature Series</h3>
+                    <p class="product-price">€45.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-band">
+        <div class="info-band-content">
+            <h3>Crafted with Tradition</h3>
+            <p>Using time-honored techniques passed down through generations, each piece is created with attention to detail and a deep respect for the art of stained glass. We work with high-quality materials to ensure your piece will be treasured for years to come.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mo In Earth</h3>
+                <p>Handcrafted stained glass artisan works. Based in Europe, shipping worldwide. Each piece is unique and made to order.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#all">All Products</a></li>
+                    <li><a href="#panels">Panels</a></li>
+                    <li><a href="#suncatchers">Suncatchers</a></li>
+                    <li><a href="#custom">Custom Work</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#shipping">Shipping</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#care">Care Guide</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Mo In Earth. Handcrafted with care.
+        </div>
+    </footer>
+</body>
+</html>
